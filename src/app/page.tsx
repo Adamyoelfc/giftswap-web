@@ -8,7 +8,7 @@ const APP_STORE_URL = "https://apps.apple.com/us/app/giftswap-wishlists-gifting/
 
 // Amazon Associates: the homepage must show product links carrying our
 // store's tracking ID (account review, 2026-12-07). ASINs checked 2026-12-07.
-const AMAZON_TAG = "giftswap0b-20";
+const AMAZON_TAG = "giftswap02-20";
 const amazonProduct = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=${AMAZON_TAG}`;
 const popularGifts = [
   { name: "Kindle Paperwhite", why: "For the reader who has everything else.", asin: "B0CFPJYX7P" },

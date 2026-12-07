@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Secret Santa and gift exchange ideas by budget and by person, picked by the GiftSwap team.",
 };
 
-const AMAZON_TAG = "giftswap0b-20";
+const AMAZON_TAG = "giftswap02-20";
 
 function amazonSearch(query: string) {
   return `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=${AMAZON_TAG}`;
