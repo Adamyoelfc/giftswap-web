@@ -6,6 +6,18 @@ import { Reveal } from "@/components/Reveal";
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/giftswap-wishlists-gifting/id6819495934";
 
+// Amazon Associates: the homepage must show product links carrying our
+// store's tracking ID (account review, 2026-12-07). ASINs checked 2026-12-07.
+const AMAZON_TAG = "giftswap0b-20";
+const amazonProduct = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=${AMAZON_TAG}`;
+const popularGifts = [
+  { name: "Kindle Paperwhite", why: "For the reader who has everything else.", asin: "B0CFPJYX7P" },
+  { name: "Stanley Quencher 40 oz tumbler", why: "The cup on half the wishlists we see.", asin: "B0CJZW65R3" },
+  { name: "Echo Dot (5th Gen)", why: "Music, timers and reminders for any room.", asin: "B09B8V1LZ3" },
+  { name: "Fire TV Stick 4K Max", why: "Turns any TV into a streaming TV.", asin: "B0BP9SNVH9" },
+  { name: "Instant Pot Duo 7-in-1", why: "A favorite for new homes and newlyweds.", asin: "B00FLYWNYQ" },
+];
+
 // The full app, in any browser (same account as the iPhone app).
 const WEB_APP_URL = "https://app.giftswap.store";
 
@@ -252,6 +264,41 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Popular gifts (Amazon affiliate links) */}
+      <section id="popular-gifts" className="scroll-mt-20 bg-white pt-20 md:pt-24">
+        <div className="max-w-5xl mx-auto px-5 md:px-8">
+          <div className="text-center reveal">
+            <Eyebrow>Gift ideas</Eyebrow>
+            <h2 className="mt-4 font-display font-bold text-3xl sm:text-4xl text-navy">Popular gifts this season</h2>
+            <p className="mt-3 text-lg text-gray-dark">
+              Easy picks people add to their GiftSwap wishlists.{" "}
+              <Link href="/gift-ideas/" className="font-semibold text-blue-primary underline underline-offset-4">
+                See more gift ideas
+              </Link>
+            </p>
+          </div>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 reveal">
+            {popularGifts.map((g) => (
+              <li key={g.asin}>
+                <a
+                  href={amazonProduct(g.asin)}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  className="block h-full rounded-2xl bg-cream p-5 ring-1 ring-gray-light transition hover:ring-blue-primary"
+                >
+                  <span className="block font-semibold text-navy">{g.name}</span>
+                  <span className="mt-1 block text-gray-dark">{g.why}</span>
+                  <span className="mt-3 block text-sm font-semibold text-blue-primary">View on Amazon →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center text-sm text-gray-dark">
+            As an Amazon Associate I earn from qualifying purchases.
+          </p>
         </div>
       </section>
 
