@@ -296,8 +296,18 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-center text-sm text-gray-dark">
-            As an Amazon Associate I earn from qualifying purchases.
+          <p className="mt-6 text-center text-gray-dark">
+            <a
+              href="https://sovrn.co/h8nn51o"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              className="font-semibold text-blue-primary underline underline-offset-4"
+            >
+              Find more gifts at other stores
+            </a>
+          </p>
+          <p className="mt-3 text-center text-sm text-gray-dark">
+            As an Amazon Associate I earn from qualifying purchases. Some other store links are affiliate links too.
           </p>
         </div>
       </section>
